@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2431
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.advertisingmarketingpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2431")
+  (:iri-base "https://itonami.cloud/ns/advertising-marketing-practice#")
+
+  (class :advertising-marketing-practice/CampaignRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-marketing-practice/DomainGovernedArtifact])
+    (:primary-key :advertising-marketing-practice/entityId)
+    (:required [:advertising-marketing-practice/entityId :advertising-marketing-practice/campaignName :advertising-marketing-practice/budgetAmount :advertising-marketing-practice/isActive])
+    (:invariant "For every PrintJob with gateLevel 'high' or 'safety-critical', there must exist a linked ComplianceGate where isApproved is true before robo")
+    (:meaning "Enforces that no high or safety-critical action proceeds without a passed ComplianceGate."))
+
+  (class :advertising-marketing-practice/PrintJob
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-marketing-practice/DomainGovernedArtifact])
+    (:primary-key :advertising-marketing-practice/entityId)
+    (:required [:advertising-marketing-practice/entityId :advertising-marketing-practice/jobType :advertising-marketing-practice/materialSpec :advertising-marketing-practice/robotStatus :advertising-marketing-practice/startedAt])
+    (:invariant "An ActorSession may propose actions but cannot directly dispatch hardware; all physical execution requires a linked GovernorProfile with isE")
+    (:meaning "Defines the boundary between actor-proposed actions and governor-approved execution."))
+
+  (class :advertising-marketing-practice/ComplianceGate
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-marketing-practice/DomainGovernedArtifact])
+    (:primary-key :advertising-marketing-practice/entityId)
+    (:required [:advertising-marketing-practice/entityId :advertising-marketing-practice/gateLevel :advertising-marketing-practice/isApproved :advertising-marketing-practice/reviewerId :advertising-marketing-practice/approvedAt])
+    (:invariant "A CampaignRecord cannot transition from isActive=false to isActive=true without at least one linked ComplianceGate in approved state.")
+    (:meaning "Ensures campaign records follow a valid state transition path."))
+
+  (class :advertising-marketing-practice/SignageInstallation
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-marketing-practice/DomainGovernedArtifact])
+    (:primary-key :advertising-marketing-practice/entityId)
+    (:required [:advertising-marketing-practice/entityId :advertising-marketing-practice/siteAddress :advertising-marketing-practice/installationType :advertising-marketing-practice/isCompleted :advertising-marketing-practice/completedAt])
+    (:invariant "Every PrintJob and SignageInstallation must be linked to a CampaignRecord within the same practice domain; cross-domain linkage is prohibite")
+    (:meaning "Establishes that print jobs and installations are owned by the practice, not rented SaaS."))
+
+  (class :advertising-marketing-practice/GovernorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-marketing-practice/DomainGovernedArtifact])
+    (:primary-key :advertising-marketing-practice/entityId)
+    (:required [:advertising-marketing-practice/entityId :advertising-marketing-practice/profileId :advertising-marketing-practice/policyVersion :advertising-marketing-practice/isEnforcing :advertising-marketing-practice/lastSyncedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The Advertising Marketing Governor profile that gates actions and enforces policy boundaries."))
+
+  (class :advertising-marketing-practice/ActorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-marketing-practice/DomainGovernedArtifact])
+    (:primary-key :advertising-marketing-practice/entityId)
+    (:required [:advertising-marketing-practice/entityId :advertising-marketing-practice/sessionToken :advertising-marketing-practice/proposedActionCount :advertising-marketing-practice/isRevoked :advertising-marketing-practice/revokedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A session of the actor that proposes actions on behalf of the practice under governor oversight."))
+
+  (relation :advertising-marketing-practice/campaignHasPrintJob
+    (:from :advertising-marketing-practice/CampaignRecord)
+    (:to :advertising-marketing-practice/PrintJob)
+    (:foreign-key :advertising-marketing-practice/entityId))
+
+  (relation :advertising-marketing-practice/printJobRequiresGate
+    (:from :advertising-marketing-practice/PrintJob)
+    (:to :advertising-marketing-practice/ComplianceGate)
+    (:foreign-key :advertising-marketing-practice/entityId))
+
+  (relation :advertising-marketing-practice/campaignHasInstallation
+    (:from :advertising-marketing-practice/CampaignRecord)
+    (:to :advertising-marketing-practice/SignageInstallation)
+    (:foreign-key :advertising-marketing-practice/entityId))
+
+  (relation :advertising-marketing-practice/governorOverseesActor
+    (:from :advertising-marketing-practice/GovernorProfile)
+    (:to :advertising-marketing-practice/ActorSession)
+    (:foreign-key :advertising-marketing-practice/entityId))
+
+  (relation :advertising-marketing-practice/actorSessionProposedJob
+    (:from :advertising-marketing-practice/ActorSession)
+    (:to :advertising-marketing-practice/PrintJob)
+    (:foreign-key :advertising-marketing-practice/entityId))
+
+  (action :advertising-marketing-practice/approve-compliance-gate
+    (:target :advertising-marketing-practice/ComplianceGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance gate as approved by the governor, allowing downstream actions to proceed."))
+
+  (action :advertising-marketing-practice/dispatch-print-job
+    (:target :advertising-marketing-practice/PrintJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sends a print job to the print-and-signage robot for physical execution."))
+
+  (action :advertising-marketing-practice/complete-signage-installation
+    (:target :advertising-marketing-practice/SignageInstallation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the completion of a physical signage installation performed by the robot."))
+
+  (action :advertising-marketing-practice/revoke-actor-session
+    (:target :advertising-marketing-practice/ActorSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active actor session, preventing further action proposals."))
+
+  (action :advertising-marketing-practice/activate-campaign
+    (:target :advertising-marketing-practice/CampaignRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a campaign record to active status, enabling associated print jobs and installations."))
+
+)
