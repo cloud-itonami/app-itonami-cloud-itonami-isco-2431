@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-243-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2431",
+  "ontologySha256": "fba018f67a4cb3f52d7a698bdffc69d8389d2fd0c7294488c493ce6c878d2ee0",
+  "ontologyMetadataSha256": "fa5e06e46d6726b4248894f8aed3c20e9906a350e95a3cc71c84c343fd9e189e",
+  "sdkTreeSha256": "8b23ea6fce1b7a9edf60739a46e4d09d98778c7ab7f9a8a6503e87e52b983a55",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d03d399b7079a2d3fcc1361f87d49f616c48fb39a0d4ae0a6d2436794f12f34d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9036c1c25e695120a3102c95c11fa1d46178517a5bf938f95484fbe2b5600375"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "99aa1144b2eab04927cbbfde4677623892356f25cd5ef712b995ca956b2ba176"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCampaign.ts",
+      "sha256": "7d4eb25272450d9eac9b467538d8ebc99a2f9a1a5fb41641c1ca8bd6f6264651"
+    },
+    {
+      "path": "sdk/ontology/actions/approveComplianceGate.ts",
+      "sha256": "7a13efc32adf891bc1d4f85501eacc1bd5bcb2773ca873409c03f4c0d4e37b01"
+    },
+    {
+      "path": "sdk/ontology/actions/completeSignageInstallation.ts",
+      "sha256": "c74d328edc3fe925d0e7be830ca1603ee7bbeb73cc60a9766abd02fbbd7371dc"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchPrintJob.ts",
+      "sha256": "cef8d6398ab84a75f737060375820c75c774ba57242f8fd816c93674b74a6c00"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeActorSession.ts",
+      "sha256": "623e74ed8c16d743e53c689dfdc6c523bc4278c64a4809da7ee154d67e5be071"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a4db20cd2f000cfdf796d791fb00023a88802cad63be9589e1ce127577ff852c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8b31b8059b1a5446c5c550eae5ad350c8f89d138876e63903db9d9644f45e8be"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorSession.ts",
+      "sha256": "a31797d24500470ca1c45103bd1c9f9e1c381722cf50b369e83bbe28f1741d68"
+    },
+    {
+      "path": "sdk/ontology/objects/CampaignRecord.ts",
+      "sha256": "b0ec7f42dc20b417a40e95adacfc98deeb6d6b11dc08356bee49b0e7c62a2bd0"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceGate.ts",
+      "sha256": "6d00867d93697b720dab2fc570c66d0c063c3cfc53645481afcc673f1f70e0dd"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorProfile.ts",
+      "sha256": "6a952a85e3e5679cce79e842e8d0786df82ab8cbe242dcfd482bd3b2378ce7f0"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintJob.ts",
+      "sha256": "58d2aa0efbe4e51176ce9828e19f71c3866f742c986e4631ffec5789b13597c0"
+    },
+    {
+      "path": "sdk/ontology/objects/SignageInstallation.ts",
+      "sha256": "2c9b95284b50277d205252a8803c6d68708701461eeea22e23a366791f21ad42"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
