@@ -1,6 +1,6 @@
-export { ActorSession } from './objects/ActorSession.js';
-export { CampaignRecord } from './objects/CampaignRecord.js';
-export { ComplianceGate } from './objects/ComplianceGate.js';
-export { GovernorProfile } from './objects/GovernorProfile.js';
-export { PrintJob } from './objects/PrintJob.js';
-export { SignageInstallation } from './objects/SignageInstallation.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2431ConceptNode } from './objects/Isco2431ConceptNode.js';
+export { Isco2431CrosswalkEdge } from './objects/Isco2431CrosswalkEdge.js';
+export { Isco2431Receipt } from './objects/Isco2431Receipt.js';
+export { Isco2431SchemeEntry } from './objects/Isco2431SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

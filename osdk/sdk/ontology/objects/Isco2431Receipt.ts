@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CampaignRecord } from './CampaignRecord.js';
+import type { Isco2431SchemeEntry } from './Isco2431SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SignageInstallation {
+export namespace Isco2431Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'installationType'
-    | 'isCompleted'
-    | 'siteAddress'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentCampaign: $SingleLinkAccessor<CampaignRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2431SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace SignageInstallation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace SignageInstallation {
     /**
      *   property status: active
      *
-     *   display name: 'InstallationType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly installationType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'ReceiptId'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteAddress'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteAddress: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace SignageInstallation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SignageInstallation, SignageInstallation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2431Receipt, Isco2431Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SignageInstallation.Props = keyof SignageInstallation.Props,
-  > = $Osdk.Instance<SignageInstallation, OPTIONS, K>;
+    K extends keyof Isco2431Receipt.Props = keyof Isco2431Receipt.Props,
+  > = $Osdk.Instance<Isco2431Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SignageInstallation.Props = keyof SignageInstallation.Props,
+    K extends keyof Isco2431Receipt.Props = keyof Isco2431Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SignageInstallation extends $ObjectTypeDefinition {
+export interface Isco2431Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SignageInstallation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2431Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SignageInstallation.ObjectSet;
-    props: SignageInstallation.Props;
-    linksType: SignageInstallation.Links;
-    strictProps: SignageInstallation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SignageInstallation';
-    description: 'A physical signage installation task performed by the robot at a target location.';
-    displayName: 'Signage Installation';
+    objectSet: Isco2431Receipt.ObjectSet;
+    props: Isco2431Receipt.Props;
+    linksType: Isco2431Receipt.Links;
+    strictProps: Isco2431Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2431Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2431.';
+    displayName: 'ISCO-2431 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface SignageInstallation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCampaign: $ObjectMetadata.Link<CampaignRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2431SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface SignageInstallation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface SignageInstallation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstallationType'
+       *   display name: 'OntologyVerificationState'
        */
-      installationType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'ReceiptId'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteAddress'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface SignageInstallation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SignageInstallation';
+    rid: 'ri.Isco2431Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SignageInstallation = {
+export const Isco2431Receipt = {
   type: 'object',
-  apiName: 'SignageInstallation',
+  apiName: 'Isco2431Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SignageInstallation',
+    rid: 'ri.Isco2431Receipt',
   },
-} satisfies SignageInstallation & { internalDoNotUseMetadata: { rid: string } } as SignageInstallation;
+} satisfies Isco2431Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2431Receipt;
