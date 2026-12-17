@@ -1,5 +1,3 @@
-export { activateCampaign } from './actions/activateCampaign.js';
-export { approveComplianceGate } from './actions/approveComplianceGate.js';
-export { completeSignageInstallation } from './actions/completeSignageInstallation.js';
-export { dispatchPrintJob } from './actions/dispatchPrintJob.js';
-export { revokeActorSession } from './actions/revokeActorSession.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
